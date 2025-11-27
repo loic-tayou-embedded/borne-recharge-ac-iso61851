@@ -1,0 +1,454 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD22\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">23/03/2024</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">22:45:30</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:01</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc" class="file"><acronym title="C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc">C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">42</td></tr>
+</table>
+</td>
+</table><a name="IDNBO2OBMFLCABG5QJCNPEJNKZFPTUREJIIO403CL1CBV3PVU3VHAG"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID4UGEWZSV2MWDODBEYRHZG52PRMABMA02W1XW1WCXZVAUKQVDO5ZL">Clearance Constraint (Gap=20mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDDEEJJD2PCOMKHIQTBCQ5Q1EYJIWLIT1XUCM2KRKKL1P4ZYTWWMHI">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDI3TGR1VTGSE1HEXWP1CK00RIXEHOWI0SM0I0YUE52IX3ZFFJ2D1D">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDRVT1OJPKJEYJF3FY4RQZPU4E5FEVFX3QQ5NVU0BKQVIUIWQEFFQF">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDEEPHIH1NNMBNMBLMGCHA2JXF1MPF5YXXV1531UEYVFH1IHETOQBN">Width Constraint (Min=20mil) (Max=40mil) (Preferred=20mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDGZNLFOPYX2UMLQZS2SIWIU5AJCE10DWWT1AMCDAUJX5DJCXU3TI">Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID3RFJ5A3P1L1UK4FWFRJZ53EKSJCXLPIRI0UN1IIJF1BEJI12AEKM">Hole Size Constraint (Min=1mil) (Max=196.85mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDDJCMF3NKSGTWELR1R3XJ2HMKHFC4KXB023NMSTD14YTKVHKDBQML">Hole To Hole Clearance (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDULNC5TYII5DYPDSXP2Y0O4Y0TF0C3CEJZ4DJELFQPKVI4K5STTFG">Minimum Solder Mask Sliver (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDDXBI5IDWBU2ROJZF4XT0NFTKGN4DZNQ3ER3BMPKJZFRNVMLMV1P">Silk To Solder Mask (Clearance=10mil) (IsPad),(All)</a></td>
+<td class="column2">42</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID4MU0DCN31EG1FGDRFZJ0CDQ5GOLB13S0NDJ53NK4PX5MG3KWOPHI">Silk to Silk (Clearance=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDPCHPSOC3XSJZG0R3CPGCCN2MCCV4FDZA1VARVEHNVSC0HC0G5T2C">Net Antennae (Tolerance=0mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDASNDP2TQXTI0EDBCJ3T1O1AHXOCUBFFN0AVC01GJLGYYFGRFCRWD">Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">42</td>
+</tr>
+</table><br><a name="IDDXBI5IDWBU2ROJZF4XT0NFTKGN4DZNQ3ER3BMPKJZFRNVMLMV1P"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=10mil) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2276.692mil|Location2.X=2287.942mil|Location1.Y=4584.375mil|Location2.Y=4595.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2276.692mil|Location2.X=2287.942mil|Location1.Y=4584.375mil|Location2.Y=4595.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (9.491mil &lt; 10mil) Between Pad C1-1(2250mil,4590mil) on Multi-Layer And Track (2291mil,4590mil)(2300mil,4590mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [9.491mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2512.058mil|Location2.X=2523.308mil|Location1.Y=4584.375mil|Location2.Y=4595.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2512.058mil|Location2.X=2523.308mil|Location1.Y=4584.375mil|Location2.Y=4595.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (9.491mil &lt; 10mil) Between Pad C1-2(2550mil,4590mil) on Multi-Layer And Track (2500mil,4590mil)(2509mil,4590mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [9.491mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2276.692mil|Location2.X=2287.942mil|Location1.Y=4444.375mil|Location2.Y=4455.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2276.692mil|Location2.X=2287.942mil|Location1.Y=4444.375mil|Location2.Y=4455.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (9.491mil &lt; 10mil) Between Pad C2-1(2250mil,4450mil) on Multi-Layer And Track (2291mil,4450mil)(2300mil,4450mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [9.491mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2512.058mil|Location2.X=2523.308mil|Location1.Y=4444.375mil|Location2.Y=4455.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2512.058mil|Location2.X=2523.308mil|Location1.Y=4444.375mil|Location2.Y=4455.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (9.491mil &lt; 10mil) Between Pad C2-2(2550mil,4450mil) on Multi-Layer And Track (2500mil,4450mil)(2509mil,4450mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [9.491mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2954.375mil|Location2.X=2965.625mil|Location1.Y=4016.692mil|Location2.Y=4027.942mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2954.375mil|Location2.X=2965.625mil|Location1.Y=4016.692mil|Location2.Y=4027.942mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (9.491mil &lt; 10mil) Between Pad C3-1(2960mil,3990mil) on Multi-Layer And Track (2960mil,4031mil)(2960mil,4040mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [9.491mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2954.375mil|Location2.X=2965.625mil|Location1.Y=4252.058mil|Location2.Y=4263.308mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2954.375mil|Location2.X=2965.625mil|Location1.Y=4252.058mil|Location2.Y=4263.308mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (9.491mil &lt; 10mil) Between Pad C3-2(2960mil,4290mil) on Multi-Layer And Track (2960mil,4240mil)(2960mil,4249mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [9.491mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2764.375mil|Location2.X=2775.625mil|Location1.Y=4016.692mil|Location2.Y=4027.942mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2764.375mil|Location2.X=2775.625mil|Location1.Y=4016.692mil|Location2.Y=4027.942mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (9.491mil &lt; 10mil) Between Pad C4-1(2770mil,3990mil) on Multi-Layer And Track (2770mil,4031mil)(2770mil,4040mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [9.491mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2764.375mil|Location2.X=2775.625mil|Location1.Y=4252.058mil|Location2.Y=4263.308mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2764.375mil|Location2.X=2775.625mil|Location1.Y=4252.058mil|Location2.Y=4263.308mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (9.491mil &lt; 10mil) Between Pad C4-2(2770mil,4290mil) on Multi-Layer And Track (2770mil,4240mil)(2770mil,4249mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [9.491mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1486.692mil|Location2.X=1497.942mil|Location1.Y=3424.375mil|Location2.Y=3435.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1486.692mil|Location2.X=1497.942mil|Location1.Y=3424.375mil|Location2.Y=3435.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (9.491mil &lt; 10mil) Between Pad C5-1(1460mil,3430mil) on Multi-Layer And Track (1501mil,3430mil)(1510mil,3430mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [9.491mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1722.058mil|Location2.X=1733.308mil|Location1.Y=3424.375mil|Location2.Y=3435.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1722.058mil|Location2.X=1733.308mil|Location1.Y=3424.375mil|Location2.Y=3435.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (9.491mil &lt; 10mil) Between Pad C5-2(1760mil,3430mil) on Multi-Layer And Track (1710mil,3430mil)(1719mil,3430mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [9.491mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3286.882mil|Location2.X=3298.132mil|Location1.Y=4124.375mil|Location2.Y=4135.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3286.882mil|Location2.X=3298.132mil|Location1.Y=4124.375mil|Location2.Y=4135.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.986mil &lt; 10mil) Between Pad Q1-2(3260mil,4130mil) on Multi-Layer And Track (3300mil,4000mil)(3300mil,4160mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [4.986mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3286.882mil|Location2.X=3298.132mil|Location1.Y=4024.375mil|Location2.Y=4035.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3286.882mil|Location2.X=3298.132mil|Location1.Y=4024.375mil|Location2.Y=4035.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.986mil &lt; 10mil) Between Pad Q1-3(3260mil,4030mil) on Multi-Layer And Track (3300mil,4000mil)(3300mil,4160mil) on Bottom Overlay [Bottom Overlay] to [Bottom Solder] clearance [4.986mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2123.745mil|Location2.X=2134.995mil|Location1.Y=2434.218mil|Location2.Y=2445.468mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2123.745mil|Location2.X=2134.995mil|Location1.Y=2434.218mil|Location2.Y=2445.468mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.795mil &lt; 10mil) Between Pad U1-1(2090mil,2492.953mil) on Multi-Layer And Track (1853.78mil,2430.945mil)(3861.653mil,2430.945mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.795mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2984.375mil|Location2.X=2995.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2984.375mil|Location2.X=2995.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-10(2990mil,2492.953mil) on Multi-Layer And Track (1853.78mil,2430.945mil)(3861.653mil,2430.945mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3084.375mil|Location2.X=3095.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3084.375mil|Location2.X=3095.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-11(3090mil,2492.953mil) on Multi-Layer And Track (1853.78mil,2430.945mil)(3861.653mil,2430.945mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3184.375mil|Location2.X=3195.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3184.375mil|Location2.X=3195.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-12(3190mil,2492.953mil) on Multi-Layer And Track (1853.78mil,2430.945mil)(3861.653mil,2430.945mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3284.375mil|Location2.X=3295.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3284.375mil|Location2.X=3295.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-13(3290mil,2492.953mil) on Multi-Layer And Track (1853.78mil,2430.945mil)(3861.653mil,2430.945mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3384.375mil|Location2.X=3395.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3384.375mil|Location2.X=3395.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-14(3390mil,2492.953mil) on Multi-Layer And Track (1853.78mil,2430.945mil)(3861.653mil,2430.945mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3484.375mil|Location2.X=3495.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3484.375mil|Location2.X=3495.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-15(3490mil,2492.953mil) on Multi-Layer And Track (1853.78mil,2430.945mil)(3861.653mil,2430.945mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3484.375mil|Location2.X=3495.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3484.375mil|Location2.X=3495.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-16(3490mil,3487.047mil) on Multi-Layer And Track (1853.78mil,3549.055mil)(3861.653mil,3549.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3384.375mil|Location2.X=3395.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3384.375mil|Location2.X=3395.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-17(3390mil,3487.047mil) on Multi-Layer And Track (1853.78mil,3549.055mil)(3861.653mil,3549.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3284.375mil|Location2.X=3295.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3284.375mil|Location2.X=3295.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-18(3290mil,3487.047mil) on Multi-Layer And Track (1853.78mil,3549.055mil)(3861.653mil,3549.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3184.375mil|Location2.X=3195.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3184.375mil|Location2.X=3195.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-19(3190mil,3487.047mil) on Multi-Layer And Track (1853.78mil,3549.055mil)(3861.653mil,3549.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2184.375mil|Location2.X=2195.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2184.375mil|Location2.X=2195.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-2(2190mil,2492.953mil) on Multi-Layer And Track (1853.78mil,2430.945mil)(3861.653mil,2430.945mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3084.375mil|Location2.X=3095.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3084.375mil|Location2.X=3095.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-20(3090mil,3487.047mil) on Multi-Layer And Track (1853.78mil,3549.055mil)(3861.653mil,3549.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2984.375mil|Location2.X=2995.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2984.375mil|Location2.X=2995.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-21(2990mil,3487.047mil) on Multi-Layer And Track (1853.78mil,3549.055mil)(3861.653mil,3549.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2884.375mil|Location2.X=2895.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2884.375mil|Location2.X=2895.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-22(2890mil,3487.047mil) on Multi-Layer And Track (1853.78mil,3549.055mil)(3861.653mil,3549.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2784.375mil|Location2.X=2795.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2784.375mil|Location2.X=2795.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-23(2790mil,3487.047mil) on Multi-Layer And Track (1853.78mil,3549.055mil)(3861.653mil,3549.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2684.375mil|Location2.X=2695.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2684.375mil|Location2.X=2695.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-24(2690mil,3487.047mil) on Multi-Layer And Track (1853.78mil,3549.055mil)(3861.653mil,3549.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2584.375mil|Location2.X=2595.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2584.375mil|Location2.X=2595.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-25(2590mil,3487.047mil) on Multi-Layer And Track (1853.78mil,3549.055mil)(3861.653mil,3549.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2484.375mil|Location2.X=2495.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2484.375mil|Location2.X=2495.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-26(2490mil,3487.047mil) on Multi-Layer And Track (1853.78mil,3549.055mil)(3861.653mil,3549.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2384.375mil|Location2.X=2395.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2384.375mil|Location2.X=2395.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-27(2390mil,3487.047mil) on Multi-Layer And Track (1853.78mil,3549.055mil)(3861.653mil,3549.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2284.375mil|Location2.X=2295.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2284.375mil|Location2.X=2295.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-28(2290mil,3487.047mil) on Multi-Layer And Track (1853.78mil,3549.055mil)(3861.653mil,3549.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2184.375mil|Location2.X=2195.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2184.375mil|Location2.X=2195.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-29(2190mil,3487.047mil) on Multi-Layer And Track (1853.78mil,3549.055mil)(3861.653mil,3549.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2284.375mil|Location2.X=2295.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2284.375mil|Location2.X=2295.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-3(2290mil,2492.953mil) on Multi-Layer And Track (1853.78mil,2430.945mil)(3861.653mil,2430.945mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2084.375mil|Location2.X=2095.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2084.375mil|Location2.X=2095.625mil|Location1.Y=3534.543mil|Location2.Y=3545.793mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-30(2090mil,3487.047mil) on Multi-Layer And Track (1853.78mil,3549.055mil)(3861.653mil,3549.055mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2384.375mil|Location2.X=2395.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2384.375mil|Location2.X=2395.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-4(2390mil,2492.953mil) on Multi-Layer And Track (1853.78mil,2430.945mil)(3861.653mil,2430.945mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2484.375mil|Location2.X=2495.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2484.375mil|Location2.X=2495.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-5(2490mil,2492.953mil) on Multi-Layer And Track (1853.78mil,2430.945mil)(3861.653mil,2430.945mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2584.375mil|Location2.X=2595.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2584.375mil|Location2.X=2595.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-6(2590mil,2492.953mil) on Multi-Layer And Track (1853.78mil,2430.945mil)(3861.653mil,2430.945mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2684.375mil|Location2.X=2695.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2684.375mil|Location2.X=2695.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-7(2690mil,2492.953mil) on Multi-Layer And Track (1853.78mil,2430.945mil)(3861.653mil,2430.945mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2784.375mil|Location2.X=2795.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2784.375mil|Location2.X=2795.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-8(2790mil,2492.953mil) on Multi-Layer And Track (1853.78mil,2430.945mil)(3861.653mil,2430.945mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_%C3%A9lectrique\Borne_de_Recharge_%C3%A9lectrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2884.375mil|Location2.X=2895.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\Wilfried\3D Objects\Borne_de_Recharge_électrique\Borne_de_Recharge_électrique\PCB_Borne_de_Recharge_VE.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2884.375mil|Location2.X=2895.625mil|Location1.Y=2434.207mil|Location2.Y=2445.457mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.774mil &lt; 10mil) Between Pad U1-9(2890mil,2492.953mil) on Multi-Layer And Track (1853.78mil,2430.945mil)(3861.653mil,2430.945mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.774mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

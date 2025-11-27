@@ -1,0 +1,12 @@
+Output: NC Drill Files
+Type  : NC Drill
+From  : Project [Borne_de_Recharge_électrique.PrjPcb]
+   Generated File[PCB_Borne_de_Recharge_VE.TXT]
+   Generated File[PCB_Borne_de_Recharge_VE.LDP]
+   Generated File[PCB_Borne_de_Recharge_VE.DRR]
+
+
+Files Generated   : 3
+Documents Printed : 0
+
+Finished Output Generation At 22:54:36 On 23/03/2024
